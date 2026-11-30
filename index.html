@@ -280,7 +280,7 @@ textarea.input:focus{border-color:var(--accent)}
   position:fixed;left:50%;bottom:118px;transform:translate(-50%,10px);z-index:40;
   padding:8px 14px;border-radius:6px;background:var(--ink);color:var(--surface);
   font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
-  max-width:calc(100vw - 32px);
+  width:max-content;max-width:calc(100vw - 40px);
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -312,7 +312,28 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
 .intro{display:flex;justify-content:space-between;align-items:end;padding:46px 0 34px;gap:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:700}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-.04em;line-height:1.5;margin:10px 0;font-weight:650}h1 em{font-style:normal;color:var(--accent)}.intro p{font-size:13px;color:var(--dim);margin:0}.daily{font-size:12px;color:var(--dim);white-space:nowrap;padding-bottom:6px}.daily-dot,.practice-head i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;gap:14px}.control-label{font-size:12px;color:var(--dim);margin-right:8px}.src{border-radius:8px;padding:7px 13px;border-color:transparent;background:var(--surface2)}.src.custom{margin-left:auto;border:1px dashed var(--accent);background:transparent;color:var(--accent)}.split{display:none}.seg{background:var(--surface2)}
 .ctrl-row[hidden]{display:none}.time-custom{gap:8px}.num-input{width:80px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--raised);color:var(--ink);font:13px var(--mono);text-align:center;min-height:34px}.num-input:focus{border-color:var(--accent);outline:none}.ctrl-note{font-size:11.5px;color:var(--faint)}
-.practice-head{display:flex;justify-content:space-between;align-items:center;margin:28px 3px 12px;font-size:12px;color:var(--dim)}.practice-head b{color:var(--ink);font-weight:600;margin-right:14px}.text-button{border:0;background:transparent;color:var(--dim);cursor:pointer;padding:7px}.panel{border-radius:16px;padding:34px 36px;height:300px;background:var(--surface);box-shadow:0 8px 35px #203a2b05}.panel:focus-within{border-color:var(--accent)}.flow{font-size:23px;line-height:2.1;-webkit-user-select:none;user-select:none}.flow.cn{font-size:25px;line-height:2.15;letter-spacing:.07em}.cmark{display:none}.ch.ok{color:var(--accent)}.ch.bad{text-decoration:none}.ch.cur{color:var(--ink)}.progress{height:4px;margin:15px 8px 0}.board{margin:20px 0;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;align-items:center}.stat{position:relative;flex-wrap:wrap;gap:5px}.stat label{width:100%;font-size:11px;margin-bottom:5px}.stat b{font-size:28px;font-weight:500}.stat i{color:var(--dim)}.btn{border-radius:8px;min-height:42px}.actions #btnNext{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.hint{display:flex;justify-content:space-between;gap:14px;font-size:11px}.hint-gap{margin:0 10px}kbd{font:10px var(--mono);padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}button:focus-visible,label.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.sheet:not(.on),.result:not(.on){visibility:hidden}.sheet{border-radius:18px}.result{border-radius:20px;padding:30px}.r-speed b{font-size:60px}.toast{border-radius:10px}.focus-mode .intro,.focus-mode .controls,.focus-mode .top,.focus-mode .hint{display:none}.focus-mode .wrap{justify-content:center}.focus-mode .panel{height:48vh}.focus-mode .practice-head{margin-top:0}
+.practice-head{display:flex;justify-content:space-between;align-items:center;margin:28px 3px 12px;font-size:12px;color:var(--dim)}.practice-head b{color:var(--ink);font-weight:600;margin-right:14px}.text-button{border:0;background:transparent;color:var(--dim);cursor:pointer;padding:7px}.panel{border-radius:16px;padding:34px 36px;height:300px;background:var(--surface);box-shadow:0 8px 35px #203a2b05}.panel:focus-within{border-color:var(--accent)}.flow{font-size:23px;line-height:2.1;-webkit-user-select:none;user-select:none}.flow.cn{font-size:25px;line-height:2.15;letter-spacing:.07em}.cmark{display:none}.ch.ok{color:var(--accent)}.ch.bad{text-decoration:none}.ch.cur{color:var(--ink)}.progress{height:4px;margin:15px 8px 0}.board{margin:20px 0;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;align-items:center}.stat{position:relative;flex-wrap:wrap;gap:5px}.stat label{width:100%;font-size:11px;margin-bottom:5px}.stat b{font-size:28px;font-weight:500}.stat i{color:var(--dim)}.btn{border-radius:8px;min-height:42px}.actions #btnNext{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.hint{display:flex;justify-content:space-between;gap:14px;font-size:11px}.hint-gap{margin:0 10px}kbd{font:10px var(--mono);padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}button:focus-visible,label.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.sheet:not(.on),.result:not(.on){visibility:hidden}.sheet{border-radius:18px}.result{border-radius:20px;padding:30px}.r-speed b{font-size:60px}.toast{border-radius:10px}
+/* ---------- 打字教程 ---------- */
+.lesson-bar{margin:-4px 3px 16px;padding:15px 17px;background:var(--raised);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:9px}
+.lesson-bar[hidden]{display:none}
+.lb-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lb-head b{font-size:13px;font-weight:600;letter-spacing:.01em}
+.lb-head span{font-size:11px;color:var(--dim)}
+.lb-tip{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink);opacity:.92}
+.lb-keys{display:flex;flex-wrap:wrap;gap:6px}
+.lb-keys .k{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 8px 3px 4px;background:var(--surface)}
+.lb-keys .k kbd{font-size:11px;padding:2px 6px;background:var(--raised);border-radius:4px;color:var(--ink)}
+.lesson-list{display:flex;flex-direction:column;gap:10px}
+.lesson-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.lesson-card:hover,.lesson-card:focus-visible{border-color:var(--accent);background:var(--raised)}
+.lc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lc-top b{font-size:13.5px;font-weight:600}
+.lc-top em{font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap}
+.lesson-card p{margin:7px 0 0;font-size:12.5px;line-height:1.72;color:var(--dim)}
+.lc-keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.lc-keys span{font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--raised)}
+.badge-done{color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;font-size:10.5px}
+.lesson-foot{margin:16px 2px 0;font-size:11.5px;line-height:1.7;color:var(--dim)}.focus-mode .intro,.focus-mode .controls,.focus-mode .top,.focus-mode .hint{display:none}.focus-mode .wrap{justify-content:center}.focus-mode .panel{height:48vh}.focus-mode .practice-head{margin-top:0}
 @media(min-width:768px){.sheet{width:480px;right:50%;bottom:auto;top:50%;transform:translate(50%,100vh);max-height:85vh}.sheet.on{transform:translate(50%,-50%)}}
 @media(max-width:767px){.wrap{padding:20px 18px}.intro{padding:30px 0 24px}.daily{display:none}.tag{font-size:10px;margin-left:0}.brand{gap:8px}.tools{gap:5px}.icon-btn{width:34px;height:34px}.controls{padding:14px;gap:10px}.control-label{width:100%}.ctrl-row{gap:6px}.seg button{padding:6px 8px;font-size:12px}.src.custom{margin-left:0}.panel{padding:22px;height:310px}.flow.cn{font-size:22px}.board{padding:18px;align-items:stretch}.stats{gap:18px}.board>.actions{margin-top:8px}.board>.actions .btn{flex:1}.hint{flex-direction:column;gap:10px}.practice-head{margin-top:22px}.sheet{padding:22px 18px}.row{flex-wrap:wrap}.intro h1 em{display:block}.split{display:none}}
 
@@ -365,6 +386,11 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
   </section>
 
   <div class="practice-head"><span><i></i> <b id="practiceLabel">中文短文</b> <span id="practiceState">准备就绪</span></span><button class="text-button" id="btnFocus">专注模式 ↗</button></div>
+  <section class="lesson-bar" id="lessonBar" aria-live="polite" hidden>
+    <div class="lb-head"><b id="lbTitle">第 1 课</b><span id="lbGoal">目标：准确率 ≥ 95%</span></div>
+    <p class="lb-tip" id="lbTip"></p>
+    <div class="lb-keys" id="lbKeys"></div>
+  </section>
   <main class="stage" id="stage">
     <div class="panel" id="panel">
       <div class="flow" id="flow"></div>
@@ -435,6 +461,19 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
     <label>已保存的素材</label>
     <div class="saved" id="savedList"></div>
   </div>
+</section>
+
+<!-- ===== 面板：打字教程 ===== -->
+<section role="dialog" aria-modal="true" class="sheet" id="sheetLesson" aria-hidden="true">
+  <div class="sheet-head">
+    <div>
+      <h2>打字教程</h2>
+      <span class="sub">从基准键开始，六课走完一遍</span>
+    </div>
+    <button class="close" data-close="sheetLesson" aria-label="关闭"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="lesson-list" id="lessonList"></div>
+  <p class="lesson-foot">每课都是「先准确、再提速」：准确率到 95% 再进下一课。练习时手指回到基准键，眼睛看句子，不看键盘。</p>
 </section>
 
 <!-- ===== 面板：设置 ===== -->
@@ -557,8 +596,36 @@ var SOURCES=[
   ]}
 ];
 
+/* ===================== 打字教程 ===================== */
+var LESSONS=[
+  {id:'l1',name:'基准键 F J',sub:'双手归位',keys:[
+      ['F','左手食指'],['J','右手食指'],['A','左手小指'],['S','左手无名指'],['D','左手中指'],['K','右手中指'],['L','右手无名指'],[';','右手小指']],
+    tip:'两只食指先摸到 F 和 J 上凸起的横杠，其余手指依次排开：左手 A S D，右手 K L 分号。敲完任何键，手立刻回到这一排——这一排是全部键位的家。',
+    text:'fff jjj fj fj jf jf ffjj jjff fjf jfj f j f j as df jk l; sad lad ask all add fall salad flask'},
+  {id:'l2',name:'G 与 H',sub:'食指伸出去再摸回来',keys:[
+      ['G','左手食指右移一格'],['H','右手食指左移一格'],['F','左手食指'],['J','右手食指']],
+    tip:'G 用左手食指往右伸一格，H 用右手食指往左伸一格。伸出去的手指不用离开键面，敲完靠手感摸回 F 和 J。',
+    text:'fg jh gf hj ghhg hggh glad dash flag hall glass hash gash jag half glad flag hall'},
+  {id:'l3',name:'上排 Q W E R T / Y U I O P',sub:'向上斜移，别抬手',keys:[
+      ['Q','左手小指'],['W','左手无名指'],['E','左手中指'],['R','左手食指'],['T','左手食指'],['Y','右手食指'],['U','右手食指'],['I','右手中指'],['O','右手无名指'],['P','右手小指']],
+    tip:'上排不用抬头找键：手指从基准键向上斜着走，左手上 Q W E R T，右手上 Y U I O P。拇指始终留在空格上，别离开。',
+    text:'quit type pour write quip trip your quiet upper tripwire worry pretty tour trout tower power'},
+  {id:'l4',name:'下排 Z X C V B / N M',sub:'向下缩手',keys:[
+      ['Z','左手小指'],['X','左手无名指'],['C','左手中指'],['V','左手食指'],['B','左手食指'],['N','右手食指'],['M','右手食指'],[',','右手中指'],['.','右手无名指']],
+    tip:'下排往下缩：左手 Z X C V，右手 N M，逗号和句号跟着右手中指、无名指走。缩下去的手腕别往外翻，敲完回到基准排。',
+    text:'zoom vex cab van mix buzz crazy zone index twelve maximum vacuum buzzword'}, 
+  {id:'l5',name:'数字行 1 2 3 4 5 / 6 7 8 9 0',sub:'左右分工',keys:[
+      ['1','左手小指'],['2','左手无名指'],['3','左手中指'],['4','左手食指'],['5','左手食指'],['6','右手食指'],['7','右手食指'],['8','右手中指'],['9','右手无名指'],['0','右手小指']],
+    tip:'数字行不是小键盘：左手 1 2 3 4 5，右手 6 7 8 9 0。5 和 6 由两只食指各管一个。敲数字时眼睛留在屏幕上，别低头看键盘。',
+    text:'123 456 789 0 12 34 56 78 90 2026 3.14 100% 7.5 1280 42 9'},
+  {id:'l6',name:'综合句子',sub:'把学过的连起来',keys:[
+      [',','右手中指'],['.','右手无名指'],['空格','拇指']],
+    tip:'到这里键位都认过了，剩下的是节奏：整句先看一遍，再一小段一小段敲，标点照打，空格用拇指，不要用食指去够。',
+    text:'The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. Sphinx of black quartz, judge my vow.'}
+];
+
 /* ===================== 存储 ===================== */
-var KEY={set:'zilian.settings',texts:'zilian.texts',hist:'zilian.history'};
+var KEY={set:'zilian.settings',texts:'zilian.texts',hist:'zilian.history',lesson:'zilian.lesson'};
 var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -567,6 +634,7 @@ var DEFAULTS={theme:'auto',forceMode:'auto',strict:false,sound:false,size:'std'}
 var settings=Object.assign({},DEFAULTS,store.get(KEY.set,{})||{});
 var savedTexts=store.get(KEY.texts,[])||[];
 var history=store.get(KEY.hist,[])||[];
+var lessonBest=store.get(KEY.lesson,{})||{};
 
 /* ===================== 元素 ===================== */
 var panel=$('#panel'), stage=$('#stage'), flow=$('#flow'), ta=$('#ta'),
@@ -574,7 +642,7 @@ var panel=$('#panel'), stage=$('#stage'), flow=$('#flow'), ta=$('#ta'),
 
 /* ===================== 状态 ===================== */
 var S={
-  raw:'', typed:'', origin:'', mode:'en', source:null, sLabel:'',
+  raw:'', typed:'', origin:'', mode:'en', source:null, sLabel:'', lesson:null,
   keys:0, errs:0, correct:0,
   startAt:0, pauseAt:0, paused:false, finished:false,
   limit:60, samples:[], elapsed:0
@@ -876,6 +944,15 @@ function finish(reason){
   if(history.length>30) history.length=30;
   store.set(KEY.hist,history);
 
+  if(S.lesson){
+    var prevL=lessonBest[S.lesson.id];
+    if(!prevL||entry.acc>prevL.acc){
+      lessonBest[S.lesson.id]={acc:entry.acc,speed:entry.speed,ts:entry.ts};
+      store.set(KEY.lesson,lessonBest);
+    }
+    setLessonBar(S.lesson);
+  }
+
   showResult(entry,prevBest);
 }
 
@@ -901,6 +978,9 @@ function showResult(e,prevBest){
     note += e.speed>=prevBest ? ' · 刷新了个人纪录' : ' · 个人纪录 '+prevBest+' '+unit;
   }else{
     note += ' · 首次记录';
+  }
+  if(S.lesson){
+    note += e.acc>=95 ? ' · 本课达标' : ' · 差一点，再练一遍到 95%';
   }
   $('#rNote').textContent=note;
 
@@ -960,6 +1040,8 @@ function loadText(text,src,label){
   if(!t.replace(/[\s\u00a0]+/g,'').length){ toast('文本为空'); return; }
   S.origin=t;
   S.source=src||null;
+  S.lesson=(src&&src.lesson)||null;
+  setLessonBar(S.lesson);
   S.sLabel=label||(src&&src.label)||'自定义文本';
   $('#practiceLabel').textContent=S.sLabel;
   S.mode=detectMode(t);
@@ -1012,6 +1094,80 @@ function syncSourceChips(){
   $('#btnCustom').setAttribute('aria-pressed',(S.source&&S.source.id==='custom')?'true':'false');
 }
 
+/* ===================== 教程：界面 ===================== */
+function setLessonBar(l){
+  var bar=$('#lessonBar');
+  if(!l){ bar.hidden=true; return; }
+  bar.hidden=false;
+  $('#lbTitle').textContent='第 '+l.id.slice(1)+' 课 · '+l.name;
+  $('#lbGoal').textContent='目标 准确率 ≥ 95%'+(lessonBest[l.id]?' · 记录 '+lessonBest[l.id].acc+'%':'');
+  $('#lbTip').textContent=l.tip;
+  var box=$('#lbKeys');
+  box.innerHTML='';
+  l.keys.forEach(function(k){
+    var s=document.createElement('span');
+    s.className='k';
+    var kb=document.createElement('kbd');
+    kb.textContent=k[0];
+    s.appendChild(kb);
+    s.appendChild(document.createTextNode(k[1]));
+    box.appendChild(s);
+  });
+}
+
+function renderLessonList(){
+  var box=$('#lessonList');
+  box.innerHTML='';
+  LESSONS.forEach(function(l,idx){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='lesson-card';
+    var top=document.createElement('div');
+    top.className='lc-top';
+    var t=document.createElement('b');
+    t.textContent=idx+1+'　'+l.name;
+    top.appendChild(t);
+    var em=document.createElement('em');
+    em.textContent=l.sub;
+    top.appendChild(em);
+    b.appendChild(top);
+
+    var p=document.createElement('p');
+    p.textContent=l.tip;
+    b.appendChild(p);
+
+    var ks=document.createElement('div');
+    ks.className='lc-keys';
+    l.keys.slice(0,6).forEach(function(k){
+      var s=document.createElement('span');
+      s.textContent=k[0]+' · '+k[1];
+      ks.appendChild(s);
+    });
+    b.appendChild(ks);
+
+    var rec=lessonBest[l.id];
+    if(rec){
+      var badge=document.createElement('span');
+      badge.className='badge-done';
+      badge.textContent=rec.acc>=95?'已通过 '+rec.acc+'%':'最佳 '+rec.acc+'%';
+      badge.style.marginTop='10px';
+      badge.style.display='inline-block';
+      b.appendChild(badge);
+    }
+
+    b.addEventListener('click',function(){ startLesson(l); });
+    box.appendChild(b);
+  });
+}
+
+function startLesson(l){
+  var label='第 '+l.id.slice(1)+' 课 · '+l.name;
+  loadText(l.text,{id:'lesson',label:label,lesson:l},label);
+  closeSheets();
+  ta.focus();
+  toast('已开始第 '+l.id.slice(1)+' 课');
+}
+
 /* ===================== 面板 ===================== */
 function openSheet(name){
   returnFocus=document.activeElement;
@@ -1027,6 +1183,7 @@ function openSheet(name){
     updateCustomCount();
   }
   if(name==='sheetHist') renderHist();
+  if(name==='sheetLesson') renderLessonList();
   if(name!=='sheetText') el.querySelector('button').focus();
 }
 
@@ -1277,6 +1434,15 @@ $$('#timeUnitSeg button').forEach(function(b){
 /* ===================== 事件：素材 ===================== */
 (function buildSources(){
   var row=$('#srcRow');
+  var lb=document.createElement('button');
+  lb.className='src custom';
+  lb.type='button';
+  lb.id='btnLesson';
+  lb.setAttribute('data-src','lesson');
+  lb.setAttribute('aria-pressed','false');
+  lb.textContent='打字教程';
+  lb.addEventListener('click',function(){ openSheet('sheetLesson'); });
+  row.appendChild(lb);
   SOURCES.forEach(function(src){
     var b=document.createElement('button');
     b.className='src';
@@ -1379,6 +1545,12 @@ window.addEventListener('resize',function(){
 /* ===================== 事件：按钮 ===================== */
 $('#btnRestart').addEventListener('click',function(){ resetRun(); ta.focus(); });
 $('#btnNext').addEventListener('click',function(){
+  if(S.lesson){
+    var i=LESSONS.indexOf(S.lesson);
+    var nx=LESSONS[(i+1)%LESSONS.length];
+    startLesson(nx);
+    return;
+  }
   if(S.source&&S.source.id==='custom'){ openSheet('sheetText'); }
   else if(S.source){ loadText(pickItem(S.source),S.source,S.source.label); ta.focus(); }
 });
