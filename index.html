@@ -320,9 +320,28 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
 .lb-head b{font-size:13px;font-weight:600;letter-spacing:.01em}
 .lb-head span{font-size:11px;color:var(--dim)}
 .lb-tip{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink);opacity:.92}
-.lb-keys{display:flex;flex-wrap:wrap;gap:6px}
-.lb-keys .k{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 8px 3px 4px;background:var(--surface)}
-.lb-keys .k kbd{font-size:11px;padding:2px 6px;background:var(--raised);border-radius:4px;color:var(--ink)}
+.lb-now{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.lb-now.hot{color:var(--accent);font-weight:600}
+/* 指法键盘 */
+:root{--fP:#EFE1DC;--fR:#EDE7D4;--fM:#DEE9D9;--fI:#D8E4E9;--fT:#EDE8DE}
+html[data-theme="dark"]{--fP:#2A322C;--fR:#2C332D;--fM:#2B342E;--fI:#2A3237;--fT:#2F322B}
+.kb{display:flex;flex-direction:column;gap:4px;margin:2px 0 0}
+.kb-row{display:flex;gap:4px}
+.kb-row .k{flex:1 1 0;min-width:0;height:23px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--surface);font:10px var(--mono);color:var(--dim);transition:background .12s,color .12s,border-color .12s}
+.kb-row .k.fP{background:var(--fP)}
+.kb-row .k.fR{background:var(--fR)}
+.kb-row .k.fM{background:var(--fM)}
+.kb-row .k.fI{background:var(--fI)}
+.kb-row .k.fT{background:var(--fT)}
+.kb-row .k.new{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--ink);font-weight:600}
+.kb-row .k.hit{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:none}
+.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
+.hands{display:flex;align-items:center;gap:3px}
+.hands .h{font-size:9.5px;color:var(--faint);padding:0 3px}
+.hands .fp{font-size:10px;padding:2px 5px;border-radius:4px;border:1px solid transparent;color:var(--dim);background:var(--surface2);transition:background .12s,color .12s}
+.hands .fp.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lb-now{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.lb-now.hot{color:var(--accent);font-weight:600}
 .lesson-list{display:flex;flex-direction:column;gap:6px}
 .lesson-sum{font-size:11.5px;color:var(--dim);padding:2px 2px 8px}
 .ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 2px 2px;padding-top:12px;border-top:1px solid var(--line)}
@@ -337,10 +356,7 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
 .lesson-row .st{flex:0 0 auto;font-size:11px;color:var(--dim);letter-spacing:.06em}
 .lesson-row.locked{opacity:.5;cursor:not-allowed}
 .lesson-row.locked .st{letter-spacing:0}
-.lb-now{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
-.lb-now.hot{color:var(--accent);font-weight:600}
-.lb-keys .k.plain{border-style:dashed;color:var(--dim)}
-.lesson-foot{margin:16px 2px 0;font-size:11.5px;line-height:1.7;color:var(--dim)}.focus-mode .intro,.focus-mode .controls,.focus-mode .top,.focus-mode .hint{display:none}.focus-mode .wrap{justify-content:center}.focus-mode .panel{height:48vh}.focus-mode .practice-head{margin-top:0}
+.lesson-foot{margin:16px 2px 0;font-size:11.5px;line-height:1.7;color:var(--dim)}.focus-mode .intro,.focus-mode .controls,.focus-mode .top,.focus-mode .hint{display:none}.focus-mode .wrap{justify-content:center}.focus-mode .panel{height:48vh}.focus-mode .practice-head{margin-top:0}.focus-mode .lb-tip{display:none}.focus-mode .lesson-bar{padding:12px 14px;gap:7px}
 @media(min-width:768px){.sheet{width:480px;right:50%;bottom:auto;top:50%;transform:translate(50%,100vh);max-height:85vh}.sheet.on{transform:translate(50%,-50%)}}
 @media(max-width:767px){.wrap{padding:20px 18px}.intro{padding:30px 0 24px}.daily{display:none}.tag{font-size:10px;margin-left:0}.brand{gap:8px}.tools{gap:5px}.icon-btn{width:34px;height:34px}.controls{padding:14px;gap:10px}.control-label{width:100%}.ctrl-row{gap:6px}.seg button{padding:6px 8px;font-size:12px}.src.custom{margin-left:0}.panel{padding:22px;height:310px}.flow.cn{font-size:22px}.board{padding:18px;align-items:stretch}.stats{gap:18px}.board>.actions{margin-top:8px}.board>.actions .btn{flex:1}.hint{flex-direction:column;gap:10px}.practice-head{margin-top:22px}.sheet{padding:22px 18px}.row{flex-wrap:wrap}.intro h1 em{display:block}.split{display:none}}
 
@@ -396,8 +412,11 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
   <section class="lesson-bar" id="lessonBar" aria-live="polite" hidden>
     <div class="lb-head"><b id="lbTitle">第 1 课</b><span id="lbGoal">目标三星</span></div>
     <p class="lb-tip" id="lbTip"></p>
-    <div class="lb-keys" id="lbKeys"></div>
-    <div class="lb-now" id="lbNow"></div>
+    <div class="kb" id="kb" aria-hidden="true"></div>
+    <div class="lb-foot">
+      <div class="hands" id="lbHands" aria-hidden="true"></div>
+      <div class="lb-now" id="lbNow"></div>
+    </div>
   </section>
   <main class="stage" id="stage">
     <div class="panel" id="panel">
@@ -719,9 +738,16 @@ var FINGER={};
   });
 })();
 
+var SHIFTMAP={'!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-','+':'=','~':'`',':':';','"':"'",'<':',','>':'.','?':'/'};
+
+function baseKey(ch){
+  var c=String(ch||'').toLowerCase();
+  return SHIFTMAP[c]||c;
+}
+
 function fingerOf(ch){
   if(!ch) return '';
-  var c=String(ch).toLowerCase();
+  var c=baseKey(ch);
   if(c===' ') return '拇指';
   return FINGER[c]||'';
 }
@@ -1243,51 +1269,107 @@ function starStr(n){
   return s;
 }
 
+var KB_ROWS=[
+  {k:'1234567890',pad:0},
+  {k:'qwertyuiop',pad:11},
+  {k:'asdfghjkl;',pad:22},
+  {k:'zxcvbnm,./',pad:33}
+];
+var FCLASS={
+  '左手小指':'fP','左手无名指':'fR','左手中指':'fM','左手食指':'fI',
+  '右手食指':'fI','右手中指':'fM','右手无名指':'fR','右手小指':'fP','拇指':'fT'
+};
+var FSHORT={
+  '左手小指':'小指','左手无名指':'无名','左手中指':'中指','左手食指':'食指',
+  '右手食指':'食指','右手中指':'中指','右手无名指':'无名','右手小指':'小指','拇指':'拇指'
+};
+
+function buildKb(){
+  var box=$('#kb');
+  if(!box||box.childElementCount) return;
+  KB_ROWS.forEach(function(r){
+    var row=document.createElement('div');
+    row.className='kb-row';
+    row.style.paddingLeft=r.pad+'px';
+    r.k.split('').forEach(function(c){
+      var d=document.createElement('div');
+      d.className='k'+(FCLASS[fingerOf(c)]?' '+FCLASS[fingerOf(c)]:'');
+      d.setAttribute('data-k',c);
+      d.textContent=c;
+      row.appendChild(d);
+    });
+    box.appendChild(row);
+  });
+
+  var hands=$('#lbHands');
+  hands.innerHTML='';
+  function pill(f){
+    var s=document.createElement('span');
+    s.className='fp';
+    s.setAttribute('data-f',f);
+    s.textContent=FSHORT[f];
+    return s;
+  }
+  var lh=document.createElement('span'); lh.className='h'; lh.textContent='左'; hands.appendChild(lh);
+  ['左手小指','左手无名指','左手中指','左手食指'].forEach(function(f){ hands.appendChild(pill(f)); });
+  hands.appendChild(pill('拇指'));
+  ['右手食指','右手中指','右手无名指','右手小指'].forEach(function(f){ hands.appendChild(pill(f)); });
+  var rh=document.createElement('span'); rh.className='h'; rh.textContent='右'; hands.appendChild(rh);
+}
+
 function setLessonBar(l){
   var bar=$('#lessonBar');
   if(!l){ bar.hidden=true; return; }
   bar.hidden=false;
+  buildKb();
   var rec=lessonBest[l.id];
   $('#lbTitle').textContent='第 '+lessonNo(l)+' 课 · '+l.name;
   $('#lbGoal').textContent= rec
     ? starStr(rec.stars)+'　最佳 '+rec.acc+'%'
     : '目标三星 · 准确率 93% 以上';
   $('#lbTip').textContent=l.tip;
-  var box=$('#lbKeys');
-  box.innerHTML='';
-  if(!l.keys.length){
-    var r=document.createElement('span');
-    r.className='k plain';
-    r.textContent='复习课 · 只用学过的键位';
-    box.appendChild(r);
-  }
-  l.keys.forEach(function(k){
-    var s=document.createElement('span');
-    s.className='k';
-    var kb=document.createElement('kbd');
-    kb.textContent=k[0];
-    s.appendChild(kb);
-    s.appendChild(document.createTextNode(k[1]));
-    box.appendChild(s);
+
+  var news={};
+  (l.keys||[]).forEach(function(k){ news[baseKey(String(k[0]))]=1; });
+  $$('#kb .k').forEach(function(k){
+    k.classList.toggle('new',!!news[k.getAttribute('data-k')]);
+    k.classList.remove('hit');
   });
+  var hintEl=$('#lbNow');
+  if(hintEl) hintEl.removeAttribute('data-sig');
   syncKeyHint();
 }
 
 function syncKeyHint(){
   var el=$('#lbNow');
   if(!el) return;
-  if(!S.lesson||!S.raw){ el.textContent=''; return; }
-  if(S.finished){ el.textContent=''; return; }
+  function clearAll(){
+    el.textContent='';
+    el.removeAttribute('data-sig');
+    $$('#kb .k').forEach(function(k){ k.classList.remove('hit'); });
+    $$('#lbHands .fp').forEach(function(p){ p.classList.remove('on'); });
+  }
+  if(!S.lesson||!S.raw||S.finished){ clearAll(); return; }
   var i=Math.min(S.typed.length,S.raw.length-1);
   var ch=S.raw.charAt(i)||'';
   var name=ch===' '?'空格':ch.toUpperCase();
   var f=fingerOf(ch);
+  var key=baseKey(ch);
   var isNew=false;
   (S.lesson.keys||[]).forEach(function(k){
-    if(String(k[0]).toUpperCase()===name.toUpperCase()) isNew=true;
+    if(baseKey(String(k[0]))===key||String(k[0]).toUpperCase()===name) isNew=true;
   });
+  var sig=key+'|'+f+'|'+name;
+  if(el.getAttribute('data-sig')===sig) return;
+  el.setAttribute('data-sig',sig);
   el.textContent='现在敲　'+name+(f?'　'+f:'');
   el.className='lb-now'+(isNew?' hot':'');
+  $$('#kb .k').forEach(function(k){
+    k.classList.toggle('hit',k.getAttribute('data-k')===key);
+  });
+  $$('#lbHands .fp').forEach(function(p){
+    p.classList.toggle('on',p.getAttribute('data-f')===f);
+  });
 }
 
 function renderLessonList(){
