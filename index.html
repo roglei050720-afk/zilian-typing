@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .controls{display:flex;flex-direction:column;gap:7px;min-width:0}
 .ctrl-row{display:flex;gap:7px;align-items:center;min-width:0;flex-wrap:wrap;padding-bottom:2px}
 .ctrl-row::-webkit-scrollbar{display:none}
-.seg{display:inline-flex;gap:2px;padding:3px;background:var(--surface2);border-radius:7px;flex:0 0 auto}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--surface2);border-radius:7px;flex:0 0 auto;flex-wrap:wrap}
 .seg button{
   border:0;background:transparent;border-radius:5px;padding:6px 10px;min-height:30px;
   font-size:13px;color:var(--dim);cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
@@ -309,6 +309,7 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
 .mark{font-family:var(--sans);font-size:27px;font-weight:750;letter-spacing:.08em}.tag{margin-left:14px;font-size:12px}.icon-btn{border-radius:50%;width:40px;height:40px;background:var(--surface)}
 .intro{display:flex;justify-content:space-between;align-items:end;padding:46px 0 34px;gap:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:700}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-.04em;line-height:1.5;margin:10px 0;font-weight:650}h1 em{font-style:normal;color:var(--accent)}.intro p{font-size:13px;color:var(--dim);margin:0}.daily{font-size:12px;color:var(--dim);white-space:nowrap;padding-bottom:6px}.daily-dot,.practice-head i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;gap:14px}.control-label{font-size:12px;color:var(--dim);margin-right:8px}.src{border-radius:8px;padding:7px 13px;border-color:transparent;background:var(--surface2)}.src.custom{margin-left:auto;border:1px dashed var(--accent);background:transparent;color:var(--accent)}.split{display:none}.seg{background:var(--surface2)}
+.ctrl-row[hidden]{display:none}.time-custom{gap:8px}.num-input{width:80px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--raised);color:var(--ink);font:13px var(--mono);text-align:center;min-height:34px}.num-input:focus{border-color:var(--accent);outline:none}.ctrl-note{font-size:11.5px;color:var(--faint)}
 .practice-head{display:flex;justify-content:space-between;align-items:center;margin:28px 3px 12px;font-size:12px;color:var(--dim)}.practice-head b{color:var(--ink);font-weight:600;margin-right:14px}.text-button{border:0;background:transparent;color:var(--dim);cursor:pointer;padding:7px}.panel{border-radius:16px;padding:34px 36px;height:300px;background:var(--surface);box-shadow:0 8px 35px #203a2b05}.panel:focus-within{border-color:var(--accent)}.flow{font-size:23px;line-height:2.1}.flow.cn{font-size:25px;line-height:2.15;letter-spacing:.07em}.cmark{display:none}.ch.ok{color:var(--accent)}.ch.bad{text-decoration:underline;text-underline-offset:5px}.ch.cur{color:var(--ink)}.progress{height:4px;margin:15px 8px 0}.board{margin:20px 0;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;align-items:center}.stat{position:relative;flex-wrap:wrap;gap:5px}.stat label{width:100%;font-size:11px;margin-bottom:5px}.stat b{font-size:28px;font-weight:500}.stat i{color:var(--dim)}.btn{border-radius:8px;min-height:42px}.actions #btnNext{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.hint{display:flex;justify-content:space-between;gap:14px;font-size:11px}.hint-gap{margin:0 10px}kbd{font:10px var(--mono);padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}button:focus-visible,label.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.sheet:not(.on),.result:not(.on){visibility:hidden}.sheet{border-radius:18px}.result{border-radius:20px;padding:30px}.r-speed b{font-size:60px}.toast{border-radius:10px}.focus-mode .intro,.focus-mode .controls,.focus-mode .top,.focus-mode .hint{display:none}.focus-mode .wrap{justify-content:center}.focus-mode .panel{height:48vh}.focus-mode .practice-head{margin-top:0}
 @media(min-width:768px){.sheet{width:480px;right:50%;bottom:auto;top:50%;transform:translate(50%,100vh);max-height:85vh}.sheet.on{transform:translate(50%,-50%)}}
 @media(max-width:767px){.wrap{padding:20px 18px}.intro{padding:30px 0 24px}.daily{display:none}.tag{font-size:10px;margin-left:0}.brand{gap:8px}.tools{gap:5px}.icon-btn{width:34px;height:34px}.controls{padding:14px;gap:10px}.control-label{width:100%}.ctrl-row{gap:6px}.seg button{padding:6px 8px;font-size:12px}.src.custom{margin-left:0}.panel{padding:22px;height:310px}.flow.cn{font-size:22px}.board{padding:18px;align-items:stretch}.stats{gap:18px}.board>.actions{margin-top:8px}.board>.actions .btn{flex:1}.hint{flex-direction:column;gap:10px}.practice-head{margin-top:22px}.sheet{padding:22px 18px}.row{flex-wrap:wrap}.intro h1 em{display:block}.split{display:none}}
@@ -344,9 +345,19 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
         <button data-time="30">30 秒</button>
         <button data-time="60">60 秒</button>
         <button data-time="120">120 秒</button>
+        <button data-time="custom" id="timeCustomChip">自定时长</button>
       </div>
       <span class="split" aria-hidden="true"></span>
       <button class="src custom" id="btnCustom" aria-pressed="false">自定义文本</button>
+    </div>
+    <div class="ctrl-row time-custom" id="timeCustomRow" hidden>
+      <span class="control-label">自定义时长</span>
+      <input class="num-input" id="timeCustomInput" type="number" inputmode="decimal" min="0.08" max="120" step="any" value="3" aria-label="自定义时长数值">
+      <div class="mini-seg" id="timeUnitSeg" role="group" aria-label="时长单位">
+        <button data-unit="min" aria-pressed="true">分钟</button>
+        <button data-unit="sec" aria-pressed="false">秒</button>
+      </div>
+      <span class="ctrl-note" id="timeCustomNote">5 秒 – 120 分钟 · 回车生效</span>
     </div>
     <div class="ctrl-row" id="srcRow" role="group" aria-label="练习素材"></div>
   </section>
@@ -404,7 +415,7 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
   <div class="field">
     <label for="customTa">练习内容</label>
     <textarea class="input" id="customTa" placeholder="在这里粘贴文章、单词表、代码或台词……"></textarea>
-    <div class="meta"><span>超过 1200 字将只取前 1200 字</span><em id="customCount">0 字</em></div>
+    <div class="meta"><span>字数不限，可整篇粘贴或导入</span><em id="customCount">0 字</em></div>
   </div>
   <div class="field">
     <div class="actions">
@@ -510,8 +521,6 @@ body{background-image:radial-gradient(ellipse at 90% 0%,var(--accent-soft),trans
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 
-var MAX_CHARS=1200;
-
 /* ===================== 素材 ===================== */
 var SOURCES=[
   {id:'cn-short',label:'中文短文',items:[
@@ -588,10 +597,6 @@ function normalize(t,mode){
   var s=String(t).replace(/\r\n?/g,'\n');
   if(mode==='cn'){ s=s.replace(/[\s\u00a0]+/g,''); }
   else { s=s.replace(/[\s\u00a0]+/g,' ').replace(/^\s+|\s+$/g,''); }
-  if(s.length>MAX_CHARS){
-    s=s.slice(0,MAX_CHARS);
-    if(mode==='en'){ var cut=s.lastIndexOf(' '); if(cut>MAX_CHARS*0.6) s=s.slice(0,cut); }
-  }
   return s;
 }
 
@@ -640,12 +645,25 @@ function buildDom(){
   }
 }
 
-function paint(){
+var paintedCur=0, paintedTyped='';
+
+function paint(full){
   var t=S.typed, cur=t.length, correct=0, i, sp, st;
-  for(i=0;i<charSpans.length;i++){
+  for(i=0;i<cur;i++) if(t.charAt(i)===S.raw.charAt(i)) correct++;
+  S.correct=correct;
+
+  var lo=0, hi, end;
+  if(full){ hi=charSpans.length-1; }
+  else{
+    var lim=Math.min(paintedCur,cur);
+    while(lo<lim && paintedTyped.charAt(lo)===t.charAt(lo)) lo++;
+    hi=Math.max(paintedCur,cur);
+  }
+  end=Math.min(charSpans.length-1, Math.max(hi,cur));
+  for(i=lo;i<=end;i++){
     sp=charSpans[i]; st='';
     if(i<cur){
-      if(t.charAt(i)===S.raw.charAt(i)){ st='ok'; correct++; }
+      if(t.charAt(i)===S.raw.charAt(i)) st='ok';
       else st='bad';
     }else if(i===cur && !S.finished){
       st='cur';
@@ -655,7 +673,7 @@ function paint(){
       sp.className='ch'+(sp.getAttribute('data-sp')==='1'?' sp':'')+(st?' '+st:'');
     }
   }
-  S.correct=correct;
+  paintedCur=cur; paintedTyped=t;
   updateCaret();
 }
 
@@ -706,9 +724,14 @@ function updateStats(){
     $('#sAcc').textContent='—';
   }
 
-  var shown = S.limit>0 ? Math.max(0,Math.ceil(S.limit-el/1000)) : Math.floor(el/1000);
-  $('#sTime').textContent=String(shown);
-  $('#sTimeUnit').textContent=S.limit>0?'秒余':'秒';
+  var secs = S.limit>0 ? Math.max(0,Math.ceil(S.limit-el/1000)) : Math.floor(el/1000);
+  if(secs>=60){
+    $('#sTime').textContent=fmtClock(secs);
+    $('#sTimeUnit').textContent='';
+  }else{
+    $('#sTime').textContent=String(secs);
+    $('#sTimeUnit').textContent=S.limit>0?'秒余':'秒';
+  }
   $('#sCount').textContent=String(typed);
   $('#sTotal').textContent='/ '+total;
   $('#practiceState').textContent=S.finished?'练习完成':S.paused?'已暂停':S.startAt?'正在练习':'点击文字，即可开始';
@@ -810,7 +833,7 @@ function finish(reason){
   var prevBest=bestFor(S.mode);
 
   caret.style.opacity='0';
-  paint();
+  paint(true);
   updateStats();
   ta.blur();
   stage.classList.remove('blurred');
@@ -938,7 +961,7 @@ function resetRun(){
   hidePending();
   hideResult();
   stage.classList.remove('blurred');
-  paint();
+  paint(true);
   updateStats();
   setProgress(0);
 }
@@ -1089,6 +1112,7 @@ function applySettings(persist){
   if(persist) store.set(KEY.set,settings);
   $$('.mini-seg').forEach(function(seg){
     var key=seg.getAttribute('data-key');
+    if(!key) return;
     $$('button',seg).forEach(function(b){
       var v=b.getAttribute('data-v');
       var on=(key==='strict'||key==='sound') ? (String(settings[key]?'1':'0')===v) : (String(settings[key])===v);
@@ -1135,14 +1159,94 @@ function keySound(){
   }catch(e){}
 }
 
-/* ===================== 事件：计时条 ===================== */
+/* ===================== 练习时长 ===================== */
+var TIME_PRESETS=[0,15,30,60,120];
+var TIME_MIN=5, TIME_MAX=7200;
+var timeUnit='min';
+
+function fmtClock(sec){
+  var s=Math.max(0,Math.round(sec)), m=Math.floor(s/60), r=s%60;
+  return m+':'+(r<10?'0':'')+r;
+}
+
+function syncTimeChips(){
+  var preset=TIME_PRESETS.indexOf(S.limit)>=0;
+  $$('#timeSeg button').forEach(function(b){
+    var v=b.getAttribute('data-time'), on;
+    if(v==='custom') on=!preset;
+    else on=(parseInt(v,10)||0)===S.limit;
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+
+function timeInputValue(sec){
+  return timeUnit==='min' ? String(+(sec/60).toFixed(2)) : String(sec);
+}
+
+function setUnit(u){
+  timeUnit=u;
+  $$('#timeUnitSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-unit')===u?'true':'false');
+  });
+  var inp=$('#timeCustomInput');
+  inp.min = u==='min'?'0.08':'5';
+  inp.max = u==='min'?'120':'7200';
+  inp.step = 'any';
+  $('#timeCustomNote').textContent = '5 秒 – 120 分钟 · 回车生效';
+}
+
+function showTimeCustom(on){
+  $('#timeCustomRow').hidden=!on;
+  if(on) $('#timeCustomInput').value=timeInputValue(S.limit||60);
+}
+
+function applyLimit(sec){
+  S.limit=Math.max(0,Math.round(sec));
+  settings.limit=S.limit;
+  store.set(KEY.set,settings);
+  resetRun();
+  syncTimeChips();
+}
+
+function applyCustomTime(){
+  var n=parseFloat(String($('#timeCustomInput').value||'').trim());
+  if(!isFinite(n)||n<=0){ toast('请输入大于 0 的时长'); syncTimeChips(); return; }
+  var sec=Math.round(n*(timeUnit==='min'?60:1));
+  var clamped=Math.min(TIME_MAX,Math.max(TIME_MIN,sec));
+  if(clamped!==sec) toast('时长范围 5 秒 – 120 分钟，已取 '+fmtClock(clamped));
+  applyLimit(clamped);
+  $('#timeCustomInput').value=timeInputValue(clamped);
+}
+
 $$('#timeSeg button').forEach(function(b){
   b.addEventListener('click',function(){
-    $$('#timeSeg button').forEach(function(x){x.setAttribute('aria-pressed','false');});
-    b.setAttribute('aria-pressed','true');
-    S.limit=parseInt(b.getAttribute('data-time'),10)||0;
-    resetRun();
+    if(b.getAttribute('data-time')==='custom'){
+      showTimeCustom(true);
+      var inp=$('#timeCustomInput');
+      inp.focus();
+      try{ inp.select(); }catch(e){}
+      return;
+    }
+    showTimeCustom(false);
+    applyLimit(parseInt(b.getAttribute('data-time'),10)||0);
     ta.focus();
+  });
+});
+
+$('#timeCustomInput').addEventListener('change',function(){ applyCustomTime(); });
+$('#timeCustomInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){ e.preventDefault(); applyCustomTime(); ta.focus(); }
+});
+
+$$('#timeUnitSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var u=b.getAttribute('data-unit');
+    if(u===timeUnit) return;
+    var n=parseFloat($('#timeCustomInput').value);
+    var sec=(isFinite(n)&&n>0) ? n*(timeUnit==='min'?60:1) : S.limit;
+    setUnit(u);
+    $('#timeCustomInput').value=timeInputValue(Math.round(sec));
+    applyCustomTime();
   });
 });
 
@@ -1254,7 +1358,6 @@ $('#customTa').addEventListener('input',updateCustomCount);
 $('#btnStartCustom').addEventListener('click',function(){
   var text=$('#customTa').value;
   if(!text.replace(/[\s\u00a0]/g,'').length){ toast('请先粘贴或输入要练习的内容'); return; }
-  if(text.replace(/[\s\u00a0]/g,'').length>MAX_CHARS) toast('内容超过 '+MAX_CHARS+' 字，已截取前 '+MAX_CHARS+' 字');
   loadText(text,{id:'custom',label:'自定义文本'},'自定义文本');
   closeSheets();
   ta.focus();
@@ -1360,9 +1463,10 @@ $('#veil').addEventListener('click',function(){ta.focus();});
     var mq=window.matchMedia('(prefers-color-scheme: dark)');
     if(mq.addEventListener) mq.addEventListener('change',function(){ if(settings.theme==='auto') applyTheme(); });
   }
-  $$('#timeSeg button').forEach(function(b){
-    b.setAttribute('aria-pressed', ((parseInt(b.getAttribute('data-time'),10)||0)===S.limit)?'true':'false');
-  });
+  setUnit('min');
+  if(typeof settings.limit==='number' && settings.limit>=0) S.limit=Math.round(settings.limit);
+  syncTimeChips();
+  if(TIME_PRESETS.indexOf(S.limit)<0) showTimeCustom(true);
   var first=SOURCES[0];
   loadText(pickItem(first),first,first.label);
   renderSaved();
