@@ -335,6 +335,7 @@ html[data-theme="dark"]{--hand-bg:#1A2620;--fP:#2A322C;--fR:#2C332D;--fM:#2B342E
 .kb-row .k.fT{background:var(--fT)}
 .kb-row .k.new{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--ink);font-weight:600}
 .kb-row .k.hit{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:none}
+.kb-row .k[data-k=" "].hit{background:var(--fT);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .lb-foot{display:flex;justify-content:flex-end;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:6px}
 .kb-hands{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
 .kb-hands .ln{fill:none;stroke:var(--hand-line);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
@@ -1306,6 +1307,7 @@ function buildKb(){
       d.className='k'+(FCLASS[fingerOf(c)]?' '+FCLASS[fingerOf(c)]:'');
       d.setAttribute('data-k',c);
       d.textContent=c;
+      if(c===' '){ d.style.flex='0 0 44%'; row.style.justifyContent='center'; }
       row.appendChild(d);
     });
     box.appendChild(row);
@@ -1401,7 +1403,7 @@ function layoutHands(){
   var FWID={'小指':11,'无名指':13.5,'中指':15,'食指':13.5,'拇指':16};
   var kW=56, kH=26, probe=kbKeyEl('a');
   if(probe){ var pr=probe.getBoundingClientRect(); kW=pr.width||56; kH=pr.height||26; }
-  var hs=Math.max(.62,Math.min(1.15,kW/56));
+  var hs=Math.max(.62,Math.min(1,kW/56));
   var vs=Math.max(.72,Math.min(1.2,kH/26));
   function widthOf(name){
     for(var k in FWID){ if(name.indexOf(k)>=0) return FWID[k]*hs; }
@@ -1444,7 +1446,7 @@ function layoutHands(){
     if(spEl){
       var sp=kbCenter(spEl);
       var tx0=(side==='left'?maxX:minX)+dir*30*hs;
-      addFinger(side==='left'?'左手拇指':'右手拇指', {x:(side==='left'?x1:x0)-dir*30*hs, y:topY+ph*0.66}, {x:tx0, y:sp.y+12}, 16*hs, 10*hs, dir*16*hs);
+      addFinger('拇指', {x:(side==='left'?x1:x0)-dir*30*hs, y:topY+ph*0.66}, {x:tx0, y:sp.y+12}, 16*hs, 10*hs, dir*16*hs);
     }
   });
   HANDSTATE.fingers=fingers;
