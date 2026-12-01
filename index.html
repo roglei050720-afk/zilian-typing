@@ -463,7 +463,7 @@ html[data-theme="dark"] .kb-hands .tc5,html[data-theme="dark"] .kb-finger .tc5{s
       </button>
       <button class="btn" id="btnNext">
         <svg viewBox="0 0 24 24"><path d="M4 12h13M13 6.6l5.4 5.4-5.4 5.4"/></svg>
-        换一段
+        <span id="btnNextLabel">换一段</span>
       </button>
     </div>
   </section>
@@ -1164,6 +1164,20 @@ function showResult(e,prevBest){
     note += ' · 首次记录';
   }
   $('#rNote').textContent=note;
+
+  var nbl=$('#btnNextLabel'), obl=$('#btnOther');
+  var nextTxt='换一段';
+  if(S.lesson){
+    var stx=starsOf(e.acc);
+    var nx=lessonIndex(S.lesson.id)+1;
+    if(stx>=3&&nx<LESSONSEQ.length) nextTxt='下一课 · '+LESSONSEQ[nx].name;
+    else if(stx>=3) nextTxt='课程已全部完成';
+    else nextTxt='再练一次';
+    if(stx>=3&&nx<LESSONSEQ.length) note+='　下一课 '+LESSONSEQ[nx].name;
+    $('#rNote').textContent=note;
+  }
+  if(nbl) nbl.textContent=nextTxt;
+  if(obl) obl.textContent=nextTxt;
 
   drawChart();
   $('#result').classList.add('on');
@@ -1999,14 +2013,21 @@ window.addEventListener('resize',function(){
 
 /* ===================== 事件：按钮 ===================== */
 $('#btnRestart').addEventListener('click',function(){ resetRun(); ta.focus(); });
-$('#btnNext').addEventListener('click',function(){
-  if(S.lesson){
-    var j=lessonIndex(S.lesson.id)+1;
-    if(j>=LESSONSEQ.length){ toast('已经是最后一课了'); return; }
-    if(!unlockedAt(j)){ toast('这一课还没拿到三星，先练到 93% 再往下'); return; }
-    startLesson(LESSONSEQ[j]);
+function lessonNext(){
+  var j=lessonIndex(S.lesson.id)+1;
+  var rec=lessonBest[S.lesson.id];
+  if(!(rec&&rec.stars>=3)){
+    resetRun();
+    ta.focus();
+    toast('本课还没到三星，再来一遍');
     return;
   }
+  if(j>=LESSONSEQ.length){ toast('26 课都学完了，可以回去挑任意一课复习'); return; }
+  startLesson(LESSONSEQ[j]);
+}
+
+$('#btnNext').addEventListener('click',function(){
+  if(S.lesson){ lessonNext(); return; }
   if(S.source&&S.source.id==='custom'){ openSheet('sheetText'); }
   else if(S.source){ loadText(pickItem(S.source),S.source,S.source.label); ta.focus(); }
 });
@@ -2091,6 +2112,7 @@ $('#btnClearHist').addEventListener('click',function(){
 $('#btnAgain').addEventListener('click',function(){ resetRun(); ta.focus(); });
 $('#btnOther').addEventListener('click',function(){
   hideResult();
+  if(S.lesson){ lessonNext(); return; }
   if(S.source&&S.source.id==='custom'){ openSheet('sheetText'); return; }
   if(S.source){ loadText(pickItem(S.source),S.source,S.source.label); ta.focus(); }
 });
